@@ -1088,7 +1088,7 @@ function genCustomer(level) {
 // personal greetings: customers say hello to certain players before they speak
 const GREETINGS = { mia: 'Hiya Gail' };
 // score multipliers for certain players
-const BONUS = { amelia: 3 };
+const BONUS = { amelia: 4 };
 const bonusMult = () => BONUS[(player || '').trim().toLowerCase()] || 1;
 function greet(line) {
   const g = GREETINGS[(player || '').trim().toLowerCase()];
