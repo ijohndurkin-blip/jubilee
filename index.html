@@ -1687,6 +1687,10 @@ async function saveResult() {
 function findMine(top, score) {
   let best = -1;
   top.forEach((r, i) => { if (player && r.name.toLowerCase() === player.toLowerCase() && r.score === score && (best < 0 || r.created_at > top[best].created_at)) best = i; });
+  if (best < 0) { // score may have been adjusted on saving: fall back to this player's newest entry from the last minute
+    const now = Date.now();
+    top.forEach((r, i) => { if (player && r.name.toLowerCase() === player.toLowerCase() && now - Date.parse(r.created_at) < 60000 && (best < 0 || r.created_at > top[best].created_at)) best = i; });
+  }
   return best;
 }
 function fillBoard(id, top, newIdx = -1) {
