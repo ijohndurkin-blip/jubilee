@@ -1087,6 +1087,9 @@ function genCustomer(level) {
 
 // personal greetings: customers say hello to certain players before they speak
 const GREETINGS = { mia: 'Hiya Gail' };
+// score multipliers for certain players
+const BONUS = { amelia: 2 };
+const bonusMult = () => BONUS[(player || '').trim().toLowerCase()] || 1;
 function greet(line) {
   const g = GREETINGS[(player || '').trim().toLowerCase()];
   return g ? `${g}! ${line}` : line;
@@ -1362,11 +1365,13 @@ async function decide(choice) {
     const speedBonus = Math.round(G.timer / G.timerMax * 100);
     G.streak++; G.correct++; G.bestStreak = Math.max(G.bestStreak, G.streak);
     let pts = Math.round((100 + speedBonus) * comboMult());
-    if (blast) { pts = pts * 2 + 250; await seqShotgun(c, run); G.shotgun = false; G.blasts++; }
+    if (blast) pts = pts * 2 + 250;
+    pts *= bonusMult();
+    if (blast) { await seqShotgun(c, run); G.shotgun = false; G.blasts++; }
     else if (choice === 'shoot') await seqShoot(c, run); else await seqServe(c, run);
     if (run !== G.run) return;
     G.score += pts; updateHUD();
-    floatText(new THREE.Vector3(CUST_SPOT.x, 2.25, CUST_SPOT.z), (blast ? 'BLOWN AWAY! +' : '+') + pts, blast ? '#ffb13b' : '#ffe08a', 'ftxt big');
+    floatText(new THREE.Vector3(CUST_SPOT.x, 2.25, CUST_SPOT.z), (blast ? 'BLOWN AWAY! +' : '+') + pts + (bonusMult() > 1 ? ` (×${bonusMult()})` : ''), blast ? '#ffb13b' : '#ffe08a', 'ftxt big');
     sfx.coin();
     // revive on big streaks
     if (G.streak % 10 === 0) {
