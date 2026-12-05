@@ -1088,7 +1088,7 @@ function genCustomer(level) {
 // personal greetings: customers say hello to certain players before they speak
 const GREETINGS = { mia: 'Hiya Gail' };
 // score multipliers for certain players
-const BONUS = { amelia: 2 };
+const BONUS = { amelia: 2.5 };
 const bonusMult = () => BONUS[(player || '').trim().toLowerCase()] || 1;
 function greet(line) {
   const g = GREETINGS[(player || '').trim().toLowerCase()];
@@ -1366,7 +1366,7 @@ async function decide(choice) {
     G.streak++; G.correct++; G.bestStreak = Math.max(G.bestStreak, G.streak);
     let pts = Math.round((100 + speedBonus) * comboMult());
     if (blast) pts = pts * 2 + 250;
-    pts *= bonusMult();
+    pts = Math.round(pts * bonusMult());
     if (blast) { await seqShotgun(c, run); G.shotgun = false; G.blasts++; }
     else if (choice === 'shoot') await seqShoot(c, run); else await seqServe(c, run);
     if (run !== G.run) return;
